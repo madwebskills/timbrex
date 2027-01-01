@@ -1,0 +1,38 @@
+name: Publish TimbreX 1.0.0
+on:
+  push:
+    tags: ['v1.0.0']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the tagged Windows package and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip=TimbreX-1.0.0-windows-x64.zip
+          for file in "$zip" SHA256SUMS.txt; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/Portable/$file?ref=$GITHUB_SHA" > "$file"
+          done
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$zip"
+          cat > notes.md <<'END'
+          Give your Xbox 360 wireless microphones a second life on Windows 11 x64.
+
+          **Download TimbreX-1.0.0-windows-x64.zip below**, extract it and open TimbreX.exe. Plug in the receiver and choose **Enable microphone mode**. Windows asks for administrator approval to change the receiver driver.
+
+          - Mix two microphones with independent gain, reverb, echo and lighting.
+          - Record a duet as a mix or split the singers across a stereo track.
+          - Use **Monitor** for your speakers or **Apps** for karaoke and recording software.
+
+          Tested with model 1380 microphones and receiver 045E:0291. Occasional audio gaps are possible. Microphone mode reserves the receiver. Choose **Settings → Controller mode** to use gamepads again.
+
+          Apps uses [VB-CABLE by VB-Audio](https://www.vb-cable.com/), which is donationware. Contributions are welcome. Restart Windows after installation and check your speaker selection.
+
+          [Setup and troubleshooting](https://github.com/madwebskills/timbrex#installation) · [Decoder data disclosure](https://github.com/madwebskills/timbrex/blob/v1.0.0/data/README.md)
+          END
+          gh release create "$GITHUB_REF_NAME" "$zip" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "TimbreX 1.0.0" --notes-file notes.md

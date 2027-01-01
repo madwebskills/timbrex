@@ -1,5 +1,6 @@
 ﻿"""Private WinUSB mixer with optional in-box driver selection."""
 import os,sys,subprocess,threading,time
+os.environ.pop('SD_ENABLE_ASIO',None)
 from pathlib import Path
 from tkinter import messagebox
 

@@ -5,10 +5,8 @@
 <p align="center"><strong>Use your Xbox 360 wireless microphones on Windows 11.</strong><br>
 Sing through your speakers, record a duet or send your voice to a karaoke app. No console required.</p>
 
-<p align="center"><strong>Windows x64 · v1.0.0 download coming soon</strong><br>
+<p align="center"><strong><a href="https://github.com/madwebskills/timbrex/releases/download/v1.0.0/TimbreX-1.0.0-windows-x64.zip">Download TimbreX 1.0.0 for Windows x64 (ZIP)</a></strong><br>
 <a href="docs/BUILD.md">Build from source</a></p>
-
-<!-- At release, link the download above to https://github.com/madwebskills/timbrex/releases/download/v1.0.0/TimbreX-1.0.0-windows-x64.zip -->
 
 ![TimbreX running with two microphones connected, one teal and one pink, with separate gain, effects and lighting controls](docs/mixer.jpg)
 

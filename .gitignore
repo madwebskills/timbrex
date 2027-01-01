@@ -7,3 +7,4 @@ __pycache__/
 !/data/lips-minimal.npz
 *.exe
 *.zip
+!/Portable/TimbreX-1.0.0-windows-x64.zip

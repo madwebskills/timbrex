@@ -26,6 +26,9 @@ a = Analysis(
 	noarchive=False,
 	optimize=0,
 )
+# Ship only the x64 PortAudio library used by Windows audio.
+for collection in (a.binaries,a.datas):
+	collection[:]=[item for item in collection if 'libportaudio' not in item[0].lower() or item[0].lower().endswith('libportaudio64bit.dll')]
 pyz = PYZ(a.pure)
 
 exe = EXE(
