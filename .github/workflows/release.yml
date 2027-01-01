@@ -1,7 +1,9 @@
 name: Publish TimbreX 1.0.0
 on:
+  workflow_dispatch:
   push:
-    tags: ['v1.0.0']
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -14,9 +16,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          tag=v1.0.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists"
+            exit 0
+          fi
           zip=TimbreX-1.0.0-windows-x64.zip
           for file in "$zip" SHA256SUMS.txt; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/Portable/$file?ref=$GITHUB_SHA" > "$file"
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/Portable/$file?ref=$tag" > "$file"
           done
           sha256sum --check SHA256SUMS.txt
           unzip -tq "$zip"
@@ -35,4 +42,4 @@ jobs:
 
           [Setup and troubleshooting](https://github.com/madwebskills/timbrex#installation) · [Decoder data disclosure](https://github.com/madwebskills/timbrex/blob/v1.0.0/data/README.md)
           END
-          gh release create "$GITHUB_REF_NAME" "$zip" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "TimbreX 1.0.0" --notes-file notes.md
+          gh release create "$tag" "$zip" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "TimbreX 1.0.0" --notes-file notes.md
