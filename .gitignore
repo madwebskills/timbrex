@@ -1,0 +1,9 @@
+/captures/
+/build/
+/dist/
+.venv/
+__pycache__/
+*.npz
+!/data/lips-minimal.npz
+*.exe
+*.zip
