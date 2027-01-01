@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v1.0.0
+          persist-credentials: false
       - name: Verify the tagged Windows package and publish it
         env:
           GH_TOKEN: ${{ github.token }}
@@ -22,9 +26,7 @@ jobs:
             exit 0
           fi
           zip=TimbreX-1.0.0-windows-x64.zip
-          for file in "$zip" SHA256SUMS.txt; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/Portable/$file?ref=$tag" > "$file"
-          done
+          cd Portable
           sha256sum --check SHA256SUMS.txt
           unzip -tq "$zip"
           cat > notes.md <<'END'
